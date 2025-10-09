@@ -18,6 +18,7 @@ class CreateProductsTable extends Migration
             $table->string('name'); // 商品名
             $table->integer('price'); // 値段
             $table->string('image'); // 画像
+            $table->json('season')->nullable(); //季節
             $table->text('description'); // 商品説明
             $table->timestamps(); // created_at, updated_at
         });

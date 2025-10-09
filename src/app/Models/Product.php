@@ -13,10 +13,15 @@ class Product extends Model
         'name',
         'price',
         'image',
+        'season',
         'description',
     ];
 
-        public function seasons()
+    protected $casts = [
+        'season' => 'array',
+    ];
+
+    public function seasons()
     {
         return $this->belongsToMany(Season::class, 'product_season');
     }

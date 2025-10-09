@@ -7,7 +7,6 @@ use App\Models\Product;
 use App\Models\Season;
 use Illuminate\Http\Request;
 
-
 class ProductController extends Controller
 {
     //商品一覧
@@ -35,6 +34,7 @@ class ProductController extends Controller
     }
 
 
+    // 商品登録フォーム
     public function create()
     {
         $seasons = ['春', '夏', '秋', '冬'];
@@ -42,6 +42,7 @@ class ProductController extends Controller
     }
 
 
+    // 商品登録処理
     public function store(ProductRequest $request)
     {
         $product = new Product();
@@ -51,73 +52,68 @@ class ProductController extends Controller
             $product->image = basename($path);
         }
 
-        $product->name = $request->name;
-        $product->price = $request->price;
-        $product->description = $request->description;
+        $product = Product::create([
+            'name'=> $request->name,
+            'price' => $request->price,
+            'description' => $request->description,
+            'image' => $request->file('image')->store('public/images'),
+        ]);
 
-        $product->season = json_encode($request->season);
+        $seasonIds = Season::whereIn('name', $request->season)->pluck('id')->toArray();
+        $product->seasons()->sync($seasonIds);
 
-        $product->save();
-
-        return redirect('/products');
+        return redirect()->route('products.index');
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
+
+    // 商品詳細
     public function show($id)
     {
-        //
+        $product = Product::findOrFail($id);
+        $seasons = $product->seasons;
+        return view('products.show', compact('product', 'seasons'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
+    // 商品編集
     public function edit($id)
     {
-        //
+        $product = Product::findOrFail($id);
+        $seasons = ['春', '夏', '秋', '冬'];
+        $selectedSeasons = $product->seasons->pluck('name')->toArray();
+        return view('products.edit', compact('product', 'seasons','selectedSeasons'));
     }
 
-    //商品編集,更新処理
-    public function update(Request $request, $id)
+    // 商品更新
+    public function update(ProductRequest $request, $id)
     {
-        // 入力値を取得
+        $product = Product::findOrFail($id);
+
         $data = $request->validated();
 
         // 商品画像の処理
         if ($request->hasFile('image')){
-            $path = $request->file('image')->store('products', 'public');
-            $data['image'] = $path;
+            $path = $request->file('image')->store('public/images');
+            $product->image = basename($path);
         }
 
-        // DB更新
-        $product->update([
-            'name' => $data['name'],
-            'price' => $data['price'],
-            'description' => $data['description'],
-            'image' => $data['image'] ?? $product->image
-        ]);
+        $product->name = $data['name'];
+        $product->price = $data['price'];
+        $product->season = json_encode($data['season']);
+        $product->save();
 
-        if (isset($data['seasons'])){
-            $product->seasons()->sync($data['seasons']);
-        }
+        $seasonIds = Season::whereIn('name', $data['season'])->pluck('id')->toArray();
+        $product->seasons()->sync($seasonIds);
+
+        return redirect()->route('products.index');
     }
 
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
+
     public function destroy($id)
     {
         $product = Product::findOrFail($id);
+
+        $product->delete();
+        return redirect('/products');
     }
 }

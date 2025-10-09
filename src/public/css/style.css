@@ -1,0 +1,30 @@
+body{
+    width: 1512px;
+    height: 850px;
+}
+
+.title {
+    width: 1512px;
+    height: 53px;
+    margin: 10px 20px 10px 20px;
+    gap: 20px;
+    background-color: #ffffff;
+}
+
+.title__inner{
+    width: 112px;
+    height: 33px;
+    font-weight: 500;
+    font-size: 30px;
+    line-height: 100%;
+    color: #F5c800;
+    font-family: 'jsMath-cmti10', serif;
+}
+
+main{
+    width: 1512;
+    height: 1000;
+    margin-top: 70px;
+    margin-bottom: 70px;
+    gap: 20px;
+}

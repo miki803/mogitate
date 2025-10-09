@@ -1,0 +1,139 @@
+/* 全体 */
+body {
+    font-family: "Yu Gothic", sans-serif;
+    background-color: #fff;
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+.create-form {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.create-form__heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.create-form__heading-inner {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.create-form__heading-btn {
+    background-color: #f3b600;
+    color: black;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.create-form__heading-btn:hover {
+    background-color: #e0a800;
+}
+
+/* 検索・ソート */
+.create-form__inner {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+.create-form__keyword {
+    flex: 0 0 250px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.create-form__keyword-input,
+.sort-select,
+.btn {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+
+
+/* 商品グリッド */
+.product-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+}
+
+.product-card {
+    border: 1px solid #eee;
+    border-radius: 10px;
+    text-align: center;
+    padding: 10px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    background-color: #fafafa;
+}
+
+.product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.product-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.name {
+    margin: 10px 0 4px;
+    font-weight: bold;
+}
+
+.price {
+    color: #f57c00;
+}
+
+/* ページネーション */
+.pagination {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.page-btn {
+    border: 1px solid #ccc;
+    background: #fff;
+    padding: 6px 12px;
+    margin: 0 4px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.page-btn.active {
+    background-color: #f3b600;
+    color: white;
+    border: none;
+}
+
+/* レスポンシブ対応 */
+@media(max-width: 600px) {
+    .create-form__keyword {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    }
+}
