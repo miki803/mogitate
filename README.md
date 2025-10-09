@@ -2,13 +2,26 @@
 
 ## 環境構築
 **Dockerビルド**
-1. `git clone git@github.com:miki803/fruit.git`
+
+1.
+```text
+ git clone git@github.com:miki803/mogitate.git
+ ```
 2. DockerDesktopアプリを立ち上げる
-3. `docker-compose up -d --build`
+3. 
+```text
+docker-compose up -d --build
+```
 
 **Laravel環境構築**
-1. `docker-compose exec php bash`
-2. `composer install`
+1. 
+```text
+docker-compose exec php bash
+```
+2.
+```text
+ composer install
+ ```
 3. 「.env.example」ファイルを 「.env」ファイルに命名を変更。
 または、新しく.envファイルを作成
 'cp .env.example .env'
@@ -41,3 +54,8 @@ php artisan db:seed
 - PHP8.3.0
 - Laravel8.83.27
 - MySQL8.0.26
+
+エラーが発生する場合は、以下のコマンドを実行しもう一度コマンドを実行してください
+```
+sudo chmod -R 777 *
+```

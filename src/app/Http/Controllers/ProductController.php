@@ -24,7 +24,7 @@ class ProductController extends Controller
             if ($request->sort === 'high'){
                 $query->orderBy('price', 'desc');
             }elseif ($request->sort === 'low'){
-                $query->orderBy('price', 'asc');
+                $query->orderBy('price', 'desc');
             }
         }
 

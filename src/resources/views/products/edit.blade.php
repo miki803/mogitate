@@ -6,31 +6,34 @@
 
 @section('content')
 <div class="create-form">
-    <p class="create-form__heading">商品一覧</p>
+    <div class="create-form__breadcrumb">
+        <a href="{{ route('products.index') }}" class="create-form__breadcrumb-link">商品一覧</a>
+        ><span>{{ $product->name }}</span>
+    </div>
     <div class="create-form__inner">
         <form action="{{ url('/products/' . $product->id) }}" method="post" enctype="multipart/form-data">
             @csrf
             @method('PUT')
 
             <div class="create-form__group-container">
-                <div class="create-form__image-group">
-                    <label class="create-form__label" for="image">
-                        商品画像
-                    </label>
-                    <input class="create-form__input" type="file" name="image" id="image"  >
-                    @if ($product->image)
-                        <div class="create-form__image-preview">
-                            <img src="{{ asset('storage/images/' . $product->image) }}" alt="{{ $product->name }}" width="150">
-                        </div>
-                    @endif
-                    <p class="create-form__error-message">
-                        @error('image')
-                        {{ $message }}
-                        @enderror
-                    </p>
+
+                <div class="create-form__top">
+                    <div class="create-form__image-group">
+                        @if ($product->image)
+                            <div class="create-form__image-preview">
+                                <img src="{{ asset('storage/images/' . $product->image) }}" alt="{{ $product->name }}" width="150">
+                            </div>
+                            <input class="create-form__input" type="file" name="image" id="image"  >
+                        @endif
+                        <p class="create-form__error-message">
+                            @error('image')
+                            {{ $message }}
+                            @enderror
+                        </p>
+                    </div>
                 </div>
 
-                <div class="create-form__right-group">
+                <div class="create-form__info">
                     <div class="create-form__group">
                         <label class="create-form__label" for="name">
                             商品名
@@ -61,10 +64,6 @@
                             季節
                         </label>
                         <div class="create-form__season-list">
-                            @php
-                                $selectedSeasons = old('season', $product->season ?? []);
-                            @endphp
-
                             @foreach ($seasons as  $season)
                             <label class="create-form__season-label">
                                 <input class="create-form__input" type="checkbox" name="season[]" id="season" value="{{ $season }}" {{ in_array($season, $selectedSeasons) ? 'checked' : '' }}>

@@ -19,9 +19,10 @@
             <button type="submit" class="btn">検索</button>
 
             <select name="sort" onchange="this.form.submit()" class="sort-select">
+
                 <option value="">価格順で表示</option>
-                <option value="low" {{ request('sort') === 'low' ? 'selected' : '' }}>安い順</option>
                 <option value="high" {{ request('sort') === 'high' ? 'selected' : '' }}>高い順</option>
+                <option value="low" {{ request('sort') === 'low' ? 'selected' : '' }}>安い順</option>
             </select>
         </form>
 

@@ -100,7 +100,6 @@
 #create-description-textarea,
 .create-form__input[type="textarea"] {
     height: 150px;
-    /* 高さを大きく */
     resize: vertical;
 }
 
@@ -112,7 +111,6 @@
 }
 .create-form__register-btn {
     background-color: #F5C800;
-    /* 黄色 */
     color: #000000;
     font-weight: 500;
     font-size: 16px;
@@ -124,9 +122,7 @@
 }
 .create-form__back-btn {
     background-color: #d3d3d3;
-    /* グレー */
     color: #000000;
-    /* 黒文字 */
     font-weight: 500;
     font-size: 16px;
     padding: 10px 30px;

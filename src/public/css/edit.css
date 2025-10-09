@@ -27,32 +27,66 @@ body {
     box-sizing: border-box;
 }
 
+.create-form__breadcrumb {
+    margin-bottom: 20px;
+    font-size: 1rem;
+    color: #666;
+}
+.create-form__breadcrumb-link {
+    text-decoration: none;
+    color: #007bff;
+}
+
+.create-form__breadcrumb-link:hover {
+    text-decoration: underline;
+}
+
 /* 左右レイアウト */
-.create-form__group-container {
+.create-form__top {
     display: flex;
-    flex-direction: column;
-    gap: 20px;
+    flex-direction: row;
+    gap: 40px;
+    align-items: flex-start;
+    justify-content: center;
+    margin-bottom: 30px;
 }
 
-@media(min-width: 768px) {
-    .create-form__group-container {
-        flex-direction: column;
-    }
-}
-
+/* 左側（画像） */
 .create-form__image-group {
     flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    margin-bottom: 20px;
+    text-align: center;
 }
 
-.create-form__right-group {
-    flex: 2;
+/* 右側（商品名〜季節） */
+.create-form__info {
+    flex: 1.5;
     display: flex;
     flex-direction: column;
     gap: 15px;
+}
+
+/* 商品説明 */
+.create-form__description-group {
+    margin-top: 30px;
+}
+
+/* 画像プレビュー */
+.create-form__image-preview img {
+    width: 250px;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 768px) {
+    .create-form__top {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .create-form__info {
+        width: 100%;
+    }
 }
 
 /* ラベル */
