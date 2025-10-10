@@ -59,3 +59,5 @@ php artisan db:seed
 ```
 sudo chmod -R 777 *
 ```
+##ER図
+/home/miki/qestest/mogitate/mogitate/src/er.dio
